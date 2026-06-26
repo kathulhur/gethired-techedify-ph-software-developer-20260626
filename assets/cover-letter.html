@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cover Letter</title>
+<style>
+/* Print-optimized cover-letter styling.
+ *
+ * A cover letter is prose, not a parsed data document, so this leans more
+ * "letter on a page" than the resume: roomier line height, serif body, a clear
+ * salutation and signature. Still single column, standard fonts, selectable
+ * text. The GAPS HTML comment is stripped before rendering (see core/render.js)
+ * so it can never reach this output.
+ */
+
+@page {
+  size: Letter;
+  margin: 1in 1.1in;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 11.5pt;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Georgia", "Times New Roman", "Liberation Serif", serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  margin: 0 0 0.85rem;
+  orphans: 3;
+  widows: 3;
+}
+
+/* Salutation ("Dear …") is the first paragraph. */
+p:first-of-type {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--ink);
+}
+
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+</style>
+</head>
+<body>
+<p>Dear Techedify PH Hiring Team,</p>
+<p>I&#39;m applying for your Software Developer role supporting your Generative
+AI–powered EdTech platform. I&#39;m a full-stack developer based in Manila (UTC+8)
+who works independently, takes ownership of platform issues end-to-end, and
+builds daily with AI-assisted &quot;vibe coding&quot; tools — which maps closely to how
+your team works with Project Managers and Lead Developers in California.</p>
+<p>Taking ownership of escalated platform issues is what I do now. At DOST-ASTI I
+maintained production web services, resolved issues through root-cause analysis
+with minimal supervision, and raised unit-test coverage from 0 to ~90% to keep
+the system maintainable. I work across both server- and client-side JavaScript,
+have hands-on production experience with PostgreSQL and REST/API integrations,
+and have built MVC web applications (Ruby on Rails) front to back. I&#39;m
+comfortable participating in code reviews, writing tests, and keeping
+documentation current — habits I carry into every project.</p>
+<p>Your emphasis on Generative AI and AI-assisted development is a strong fit. I
+built Aqualytix, a production water-monitoring platform, solo and end-to-end
+using Claude Code as a pair-programmer while owning every architecture and
+data-modeling decision — exactly the kind of human-led &quot;vibe coding&quot; your
+products encourage. I also built an AI-as-a-Service platform at DOST-ASTI that
+standardized how AI/ML models are deployed and exposed as consumable APIs,
+cutting integration time from months to days. I&#39;m genuinely interested in AI,
+education technology, and emerging developer tools.</p>
+<p>I&#39;m a self-driven, async-friendly communicator who is comfortable on a fixed
+US-aligned shift, and I&#39;d welcome the mentorship and growth path you describe. I&#39;d
+love to discuss how I can help support and extend your platform. Thank you for
+your consideration.</p>
+<p>Sincerely,
+Joseph Karl Crisostomo</p>
+
+</body>
+</html>

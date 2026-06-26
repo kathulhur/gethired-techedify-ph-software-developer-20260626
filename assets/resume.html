@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume</title>
+<style>
+/* Print-optimized, ATS-friendly resume styling.
+ *
+ * Constraints (see .claude/CLAUDE.md): single column, no tables, no images, no
+ * multi-column layout, standard fonts, selectable text. This stylesheet only
+ * affects the PDF/HTML rendering — the Markdown source stays the source of truth.
+ */
+
+@page {
+  size: Letter;
+  margin: 0.6in 0.7in;
+}
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #555;
+  --rule: #cfcfcf;
+  --accent: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 11pt base for a dense-but-readable single page. */
+  font-size: 11pt;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  line-height: 1.4;
+  /* ATS parsers read the text layer; rendered metrics only matter for humans. */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Header (name + contact) --------------------------------------------- */
+
+/* The name is the document's first H1. */
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.1;
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.01em;
+}
+
+/* The contact block immediately after the name. In the Markdown its lines
+ * (location/email/phone, then portfolio/github) are separated by single
+ * newlines, which HTML would otherwise collapse into one cramped run — keep
+ * them on their own lines with `pre-line` and give the block breathing room. */
+h1 + p {
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+h1 + p a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* ---- Section headings ---------------------------------------------------- */
+
+h2 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin: 0.95rem 0 0.4rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Entry titles (job titles, project names, degrees). */
+h3 {
+  font-size: 1rem;
+  margin: 0.6rem 0 0.05rem;
+  font-weight: 700;
+}
+
+/* The dimmed meta line under an H3 (employer location · dates). It is the
+ * paragraph immediately following the H3. */
+h3 + p {
+  margin: 0 0 0.25rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ---- Body ---------------------------------------------------------------- */
+
+p {
+  margin: 0.35rem 0;
+  orphans: 3;
+  widows: 3;
+}
+
+ul {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.1rem;
+}
+
+li {
+  margin: 0.15rem 0;
+  /* Keep a bullet from splitting across pages where possible. */
+  page-break-inside: avoid;
+}
+
+strong {
+  font-weight: 700;
+}
+
+a {
+  color: var(--ink);
+}
+
+/* Avoid awkward page breaks right after a heading. */
+h2,
+h3 {
+  page-break-after: avoid;
+}
+
+</style>
+</head>
+<body>
+<h1>Joseph Karl Crisostomo</h1>
+<p>Manila, PH (UTC+8, overlaps US hours daily) · <a href="mailto:joseph.dev.ph@gmail.com">joseph.dev.ph@gmail.com</a> · +63 960 4431 908
+<a href="https://techedify-ph-software-developer-20260626.gethired.hackwithsef.xyz">Portfolio</a> · <a href="https://github.com/kathulhur">GitHub</a></p>
+<h2>Summary</h2>
+<p>Full-stack software developer with professional experience building and
+maintaining production web applications across the JavaScript and Ruby on Rails
+stacks. I troubleshoot and resolve platform issues end-to-end, integrate
+third-party and AI APIs, and ship iteratively with tests and documentation. I
+work independently with minimal supervision, communicate clearly across async
+and cross-functional teams, and build daily with AI-assisted (&quot;vibe coding&quot;)
+tools while owning the architecture myself. Comfortable on UTC+8 with daily
+overlap with US working hours.</p>
+<h2>Skills</h2>
+<ul>
+<li><strong>Languages / Web:</strong> JavaScript, TypeScript, HTML, CSS, Ruby, Python, SQL</li>
+<li><strong>Frontend:</strong> React, Next.js, Hotwire (Turbo/Stimulus), Leaflet, HTMX</li>
+<li><strong>Backend:</strong> Node.js, Ruby on Rails (MVC), Django, REST API design &amp;
+integration, WebSocket/SSE</li>
+<li><strong>Databases:</strong> PostgreSQL (production), query optimization</li>
+<li><strong>AI-assisted development:</strong> Claude Code, Claude Design (&quot;vibe coding&quot;); built
+an AI model deployment/serving platform</li>
+<li><strong>Cloud / Infra:</strong> AWS (EKS, RDS, S3, CloudFormation, CodeBuild, ECR,
+ElastiCache/Redis, Amazon MQ), Docker, Kamal, on-premise Linux (Ubuntu)</li>
+<li><strong>Testing / Tooling:</strong> Unit/integration testing, Playwright, Grafana K6, Git</li>
+<li><strong>Strengths:</strong> Independent and self-driven, technology-agnostic, fast learner,
+strong async communicator</li>
+</ul>
+<h2>Experience</h2>
+<h3>Backend Developer — Department of Science and Technology, Advanced Science and Technology Institute (DOST-ASTI)</h3>
+<p>On-site · Feb 2024 – March 2026</p>
+<ul>
+<li>Built and maintained production web services, owning issues end-to-end and
+resolving them through root-cause analysis with minimal supervision.</li>
+<li>Initiated unit testing from 0 to ~90% code coverage, improving the
+maintainability and integrity of the system.</li>
+<li>Integrated core data services behind REST APIs, including PostgreSQL-class
+relational databases (AWS RDS), Redis caching (ElastiCache), and Amazon MQ as
+a message broker.</li>
+<li>Performed database query optimization through in-depth inspection and
+root-cause analysis.</li>
+<li>Managed containerized (Docker) services and automated build pipelines (S3 →
+CodeBuild → ECR), enabling fast, repeatable deployments.</li>
+<li>Ran automated smoke and load testing with Grafana K6.</li>
+</ul>
+<h3>Web Developer (Intern) — Dashlabs.ai</h3>
+<p>Remote · Aug 2022 – Sept 2022</p>
+<ul>
+<li>Contributed to the maintenance of the platform&#39;s Patient Management Service.</li>
+<li>Handled customer queries across multiple channels (email, chat), resolving
+issues with clear communication.</li>
+</ul>
+<h2>Projects</h2>
+<h3>Aqualytix — Water-Quality Monitoring Platform (solo, end-to-end)</h3>
+<p><a href="https://aqualytix.hackwithsef.xyz">https://aqualytix.hackwithsef.xyz</a></p>
+<ul>
+<li>Built and deployed a production monitoring platform for an industrial water
+district client, solo and end-to-end: product, architecture, full-stack code,
+database, infrastructure, and ops.</li>
+<li>Stack: Ruby on Rails (MVC), PostgreSQL, Hotwire (Turbo/Stimulus) for
+client-side interactivity, server- and client-side JavaScript.</li>
+<li>Delivered in 7 incremental, independently deployable phases, each demoable —
+ shipping features iteratively with feedback loops.</li>
+<li>Wrote a real test suite (model, controller, and mailer tests with fixtures and
+mailer previews) and maintained design/handover documentation.</li>
+<li>Built role-based authorization, interactive trend charts, PDF reporting, and
+email alerting; deployed zero-downtime via Kamal/Docker on AWS with CloudWatch
+monitoring.</li>
+<li>Developed using Claude Code as an AI pair-programmer while owning all
+architecture, data-modeling, and UX decisions.</li>
+</ul>
+<h3>AI-as-a-Service Platform (DOST-ASTI)</h3>
+<ul>
+<li>Designed and built a platform to standardize how AI/ML models are developed,
+deployed, and <strong>exposed as consumable APIs</strong> across institutes.</li>
+<li>Standardized process cut AI-model integration from ~2–3 months to days.</li>
+<li>Built with AI assistance but hand-written where it counts, sharpening core
+coding and architecture skills.</li>
+</ul>
+<h3>Kuryente Watch — Real-Time Community Status App</h3>
+<p><a href="https://infanta.kuryentewatch.app">https://infanta.kuryentewatch.app</a></p>
+<ul>
+<li>Crowdsourced, near real-time electricity-status web app (Rails 8 + Hotwire,
+PostgreSQL) with an interactive Leaflet map, Action Cable live updates, and Web
+Push notifications.</li>
+<li>Built end-to-end with agentic AI (&quot;vibe coding&quot;: Claude Code + Claude Design)
+with me acting as technical pilot/reviewer, catching when the AI veered off
+course thanks to hands-on coding experience.</li>
+</ul>
+<h2>Education</h2>
+<h3>B.S. in Computer Science — Polytechnic University of the Philippines</h3>
+<p>2019 – 2023</p>
+
+</body>
+</html>
